@@ -6,5 +6,4 @@ A personal scholarship tracker: deadlines, requirements, website accessibility, 
 - Static site, published with GitHub Pages.
 
 ## Credits
-- 3D model: [Ferrari 458 Italia by vicent091036](https://sketchfab.com/models/57bf6cc56931426e87494f554df1dab6), as included in the three.js examples.
-- [three.js](https://threejs.org) (MIT license), bundled in `vendor/`.
+See `credits.html` (linked on the site). 3D car models are by their Sketchfab authors, mostly CC BY 4.0, compressed with glTF-Transform. three.js (MIT) is bundled in `vendor/`.

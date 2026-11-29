@@ -38,7 +38,7 @@
           <div class="intro-side">
             <div class="intro-stat" id="introStat"></div>
             <div class="paint">
-              <span class="paint-label">Pick your paint</span>
+              <span class="paint-label">Pick your paint<span class="paint-note"> · site colors</span></span>
               <div class="swatches" id="swatches" role="radiogroup" aria-label="Paint color"></div>
             </div>
           </div>
@@ -112,10 +112,18 @@
             <circle cx="500" cy="160" r="6" fill="#d10f1f"/>
           </g>
         </svg>
-        <p class="car-hint" id="carHint" hidden>Drag to spin the car</p>
+        <div class="car-picker">
+          <button type="button" class="car-arrow" id="carPrev" aria-label="Previous car">‹</button>
+          <div class="car-picker-mid">
+            <div class="car-name" id="carName" aria-live="polite">Ferrari 458 Italia</div>
+            <div class="car-dots" id="carDots"></div>
+          </div>
+          <button type="button" class="car-arrow" id="carNext" aria-label="Next car">›</button>
+        </div>
+        <p class="car-hint" id="carHint" hidden>Drag to spin · arrows to change cars</p>
       </div>
     </div>
-    <p class="credit" id="credit" hidden>3D model: <a href="https://sketchfab.com/models/57bf6cc56931426e87494f554df1dab6" target="_blank" rel="noopener">Ferrari 458 Italia by vicent091036</a> (via the three.js examples)</p>
+    <p class="credit" id="credit" hidden></p>
     <div class="marquee" aria-label="Garage favorites">
       <div class="marquee-track">
         <span>Porsche</span><i>◆</i><span>Ferrari</span><i>◆</i><span>Lamborghini</span><i>◆</i><span>Pagani</span><i>◆</i><span>Bugatti</span><i>◆</i><span>Koenigsegg</span><i>◆</i>
@@ -178,7 +186,7 @@
         <button class="btn ghost" id="emptySample">Load examples</button>
       </div>
     </div>
-    <p class="footnote">Saved automatically in this browser. Every so often, use <b>Backup → Download backup</b> so your list is safe.</p>
+    <p class="footnote">Saved automatically in this browser. Every so often, use <b>Backup → Download backup</b> so your list is safe. · <a href="credits.html">Credits</a></p>
   </section>
 </div>
 
