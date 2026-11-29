@@ -153,23 +153,8 @@
     }).join("");
   }
 
-  let audioCtx;
   function engineSound() {
-    try {
-      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-      const t = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator(), osc2 = audioCtx.createOscillator();
-      const filt = audioCtx.createBiquadFilter(), gain = audioCtx.createGain();
-      osc.type = "sawtooth"; osc2.type = "square";
-      filt.type = "lowpass"; filt.frequency.setValueAtTime(600, t); filt.frequency.linearRampToValueAtTime(1800, t + 1.1);
-      osc.frequency.setValueAtTime(45, t); osc.frequency.exponentialRampToValueAtTime(140, t + .35);
-      osc.frequency.exponentialRampToValueAtTime(90, t + .6); osc.frequency.exponentialRampToValueAtTime(260, t + 1.3);
-      osc2.frequency.setValueAtTime(22.5, t); osc2.frequency.exponentialRampToValueAtTime(130, t + 1.3);
-      gain.gain.setValueAtTime(0.0001, t); gain.gain.exponentialRampToValueAtTime(.07, t + .08);
-      gain.gain.setValueAtTime(.07, t + 1.1); gain.gain.exponentialRampToValueAtTime(.0001, t + 1.6);
-      osc.connect(filt); osc2.connect(filt); filt.connect(gain); gain.connect(audioCtx.destination);
-      osc.start(t); osc2.start(t); osc.stop(t + 1.7); osc2.stop(t + 1.7);
-    } catch {}
+    window.EngineAudio?.launch(window.Car3D?.currentId?.() || "ferrari-458");
   }
 
   let busy = false;

@@ -421,3 +421,11 @@ body.has3d:not(.paintable) .paint-note { display: inline; }
 .preview td, .preview th { padding: 8px 10px; }
 .preview tr.dupe td { opacity: .45; }
 @media (max-width: 760px) { .mapgrid { grid-template-columns: 1fr; } }
+
+/* ---------- engine sound ---------- */
+.car-spec { color: var(--gold); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; margin-top: 2px; min-height: 1em; }
+.snd { background: none; border: 1px solid var(--line2); border-radius: 99px; padding: 2px 10px; font-size: 12px; color: var(--muted); letter-spacing: .06em; }
+.snd:hover { color: var(--text); border-color: var(--accent); }
+.snd[aria-pressed="false"] { opacity: .6; }
+.snd-btn { padding: 8px 11px; }
+.snd-btn[aria-pressed="false"] { opacity: .6; }

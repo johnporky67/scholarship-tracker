@@ -116,11 +116,12 @@
           <button type="button" class="car-arrow" id="carPrev" aria-label="Previous car">‹</button>
           <div class="car-picker-mid">
             <div class="car-name" id="carName" aria-live="polite">Ferrari 458 Italia</div>
+            <div class="car-spec" id="carSpec"></div>
             <div class="car-dots" id="carDots"></div>
           </div>
           <button type="button" class="car-arrow" id="carNext" aria-label="Next car">›</button>
         </div>
-        <p class="car-hint" id="carHint" hidden>Drag to spin · arrows to change cars</p>
+        <p class="car-hint" id="carHint" hidden>Drag to spin · arrows to change cars · <button type="button" class="snd" data-sound-toggle aria-pressed="true"><span class="snd-ico">🔊</span> <span class="snd-txt">Engine sound</span></button></p>
       </div>
     </div>
     <p class="credit" id="credit" hidden></p>
@@ -154,6 +155,7 @@
             <button id="clearBtn" class="danger">Delete everything</button>
           </div>
         </div>
+        <button class="btn ghost snd-btn" data-sound-toggle aria-pressed="true" aria-label="Engine sound"><span class="snd-ico">🔊</span></button>
         <input type="file" id="importFile" accept=".json,application/json" hidden>
         <button class="btn primary" id="addBtn">+ Add scholarship</button>
       </div>
@@ -286,6 +288,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.min.js"}}</script>
+<script src="engine.js"></script>
 <script src="app.js"></script>
 <script src="import.js"></script>
 <script type="module" src="car3d.js"></script>

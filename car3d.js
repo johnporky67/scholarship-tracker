@@ -171,6 +171,8 @@ function init() {
   function updateUI() {
     const def = CARS[index];
     if (nameEl) nameEl.textContent = def.name;
+    const spec = document.getElementById("carSpec");
+    if (spec) spec.textContent = window.EngineAudio?.PROFILES[def.id]?.label || "";
     if (dotsEl) [...dotsEl.children].forEach((d, i) => d.setAttribute("aria-current", String(i === index)));
     if (creditEl) {
       const c = def.credit;
@@ -181,7 +183,7 @@ function init() {
   }
 
   let switching = false;
-  async function show(i, dir = 1) {
+  async function show(i, dir = 1, sound = true) {
     if (switching || mode !== "idle") return;
     switching = true;
     index = (i + CARS.length) % CARS.length;
@@ -203,6 +205,7 @@ function init() {
     wheels = built.wheels;
     document.body.classList.add("car-ready");
     document.getElementById("carHint").hidden = false;
+    if (sound) window.EngineAudio?.blip(def.id);
     if (!reduced) await tween(700, k => { swap.scale.setScalar(Math.max(0.001, easeOutBack(k))); swap.rotation.y = -dir * (1 - easeOut(k)) * 1.6; });
     swap.scale.setScalar(1); swap.rotation.y = 0;
     switching = false;
@@ -311,6 +314,7 @@ function init() {
   });
 
   window.Car3D = {
+    currentId: () => CARS[index].id,
     setPaint(hex) { bodyMat.color.set(hex); },
     rev() { if (!current || switching) return false; mode = "rev"; launchYaw = shortest(car.rotation.y, screenRightYaw()); return true; },
     launch() { if (!current || mode !== "rev") return false; mode = "launch"; speed = 2; return true; },
@@ -325,5 +329,5 @@ function init() {
   };
 
   updateUI();
-  show(index);
+  show(index, 1, false);
 }
