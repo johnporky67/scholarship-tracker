@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scholarship Garage</title>
+<meta name="description" content="Track scholarship applications, deadlines, requirements and decisions.">
+<meta name="theme-color" content="#0a0a0c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏁</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="road"><div class="road-lines"></div></div>
+  <div class="speedlines" id="speedlines"></div>
+</div>
+
+<div class="stage" id="stage">
+  <!-- ================= INTRO ================= -->
+  <section class="scene intro active" id="intro" aria-label="Welcome">
+    <div class="intro-inner">
+      <p class="eyebrow" id="greeting">Welcome to your garage, Johnny</p>
+      <h1 class="title">
+        <span class="line">Drive toward</span>
+        <span class="line chrome">every award.</span>
+      </h1>
+      <p class="lede">Deadlines, requirements, links, submissions and decisions, tuned and tracked in one place. Your list stays private, saved right here in your browser.</p>
+
+      <div class="car-wrap" id="carWrap" aria-hidden="true">
+        <svg class="car" id="car" viewBox="0 0 640 210" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ff4d4d"/>
+              <stop offset=".45" stop-color="#d10f1f"/>
+              <stop offset="1" stop-color="#5c0008"/>
+            </linearGradient>
+            <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#3a4250"/>
+              <stop offset=".5" stop-color="#0d1117"/>
+              <stop offset="1" stop-color="#1c232e"/>
+            </linearGradient>
+            <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+              <stop offset=".5" stop-color="#fff" stop-opacity=".55"/>
+              <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+            </linearGradient>
+            <radialGradient id="rim" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#e9edf2"/>
+              <stop offset=".7" stop-color="#8a929c"/>
+              <stop offset="1" stop-color="#2b2f35"/>
+            </radialGradient>
+            <radialGradient id="beam" cx="0" cy=".5" r="1">
+              <stop offset="0" stop-color="#fffbe6" stop-opacity=".9"/>
+              <stop offset="1" stop-color="#fffbe6" stop-opacity="0"/>
+            </radialGradient>
+            <clipPath id="bodyClip"><path id="bodyShape" d="M24 150 C22 132 34 122 70 116 L176 104 C214 78 262 58 330 54 C380 52 420 60 460 84 L548 100 C586 106 610 118 614 136 L616 150 C616 157 611 160 604 160 L548 160 A48 48 0 0 0 452 160 L192 160 A48 48 0 0 0 96 160 L36 160 C29 160 24 157 24 150 Z"/></clipPath>
+          </defs>
+          <ellipse cx="320" cy="188" rx="290" ry="14" fill="#000" opacity=".55"/>
+          <path class="beam" d="M612 128 L760 92 L760 182 Z" fill="url(#beam)"/>
+          <use href="#bodyShape" fill="url(#paint)"/>
+          <g clip-path="url(#bodyClip)">
+            <rect class="paint-shine" x="-200" y="40" width="140" height="140" fill="url(#shine)" transform="skewX(-20)"/>
+            <path d="M40 128 C200 120 420 118 610 126" stroke="#ff8a8a" stroke-opacity=".35" stroke-width="2" fill="none"/>
+            <path d="M120 140 L520 138" stroke="#2a0005" stroke-opacity=".5" stroke-width="3"/>
+          </g>
+          <path d="M206 104 C240 82 280 68 330 66 C372 65 404 72 438 92 L206 104 Z" fill="url(#glass)" stroke="#111" stroke-width="2"/>
+          <path d="M318 66 L314 102" stroke="#111" stroke-width="4"/>
+          <path d="M236 96 C262 82 286 75 304 73" stroke="#fff" stroke-opacity=".25" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M370 112 C384 110 400 112 410 118 L372 120 Z" fill="#1a0003" opacity=".8"/>
+          <path class="headlight" d="M584 112 C598 114 608 120 611 128 L588 126 Z" fill="#fffbe6"/>
+          <path class="taillight" d="M28 132 C30 124 40 120 56 119 L54 130 Z" fill="#ff1a1a"/>
+          <rect x="300" y="150" width="60" height="4" rx="2" fill="#111" opacity=".6"/>
+          <g class="wheel" style="transform-origin:144px 160px">
+            <circle cx="144" cy="160" r="40" fill="#0b0b0d"/>
+            <circle cx="144" cy="160" r="28" fill="url(#rim)"/>
+            <g stroke="#3b4048" stroke-width="5" stroke-linecap="round">
+              <line x1="144" y1="136" x2="144" y2="184"/><line x1="120" y1="160" x2="168" y2="160"/>
+              <line x1="127" y1="143" x2="161" y2="177"/><line x1="161" y1="143" x2="127" y2="177"/>
+            </g>
+            <circle cx="144" cy="160" r="6" fill="#d10f1f"/>
+          </g>
+          <g class="wheel" style="transform-origin:500px 160px">
+            <circle cx="500" cy="160" r="40" fill="#0b0b0d"/>
+            <circle cx="500" cy="160" r="28" fill="url(#rim)"/>
+            <g stroke="#3b4048" stroke-width="5" stroke-linecap="round">
+              <line x1="500" y1="136" x2="500" y2="184"/><line x1="476" y1="160" x2="524" y2="160"/>
+              <line x1="483" y1="143" x2="517" y2="177"/><line x1="517" y1="143" x2="483" y2="177"/>
+            </g>
+            <circle cx="500" cy="160" r="6" fill="#d10f1f"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="intro-actions">
+        <button class="start-btn" id="enterBtn">
+          <span class="start-ring"></span>
+          <span class="start-label">ENGINE<br><b>START</b></span>
+        </button>
+        <div class="intro-side">
+          <div class="intro-stat" id="introStat"></div>
+          <div class="paint">
+            <span class="paint-label">Pick your paint</span>
+            <div class="swatches" id="swatches" role="radiogroup" aria-label="Paint color"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="marquee" aria-label="Garage favorites">
+      <div class="marquee-track">
+        <span>Porsche</span><i>◆</i><span>Ferrari</span><i>◆</i><span>Lamborghini</span><i>◆</i><span>Pagani</span><i>◆</i><span>Bugatti</span><i>◆</i><span>Koenigsegg</span><i>◆</i>
+        <span>Porsche</span><i>◆</i><span>Ferrari</span><i>◆</i><span>Lamborghini</span><i>◆</i><span>Pagani</span><i>◆</i><span>Bugatti</span><i>◆</i><span>Koenigsegg</span><i>◆</i>
+      </div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true">Press the start button or Enter ↵</div>
+  </section>
+
+  <!-- ================= APP ================= -->
+  <section class="scene app" id="app" aria-label="Scholarship tracker">
+    <header class="topbar">
+      <button class="brand" id="homeBtn" title="Back to the intro"><span class="flag">🏁</span> <span>Scholarship <b>Garage</b></span></button>
+      <nav class="tabs" role="tablist" aria-label="Views">
+        <button class="tab active" data-view="cards" role="tab">Showroom</button>
+        <button class="tab" data-view="table" role="tab">Spec sheet</button>
+        <button class="tab" data-view="timeline" role="tab">Race calendar</button>
+      </nav>
+      <div class="top-actions">
+        <div class="menu-wrap">
+          <button class="btn ghost" id="menuBtn" aria-haspopup="true" aria-expanded="false">Backup ▾</button>
+          <div class="menu" id="menu" hidden>
+            <button id="exportJson">Download backup (.json)</button>
+            <button id="exportCsv">Export spreadsheet (.csv)</button>
+            <button id="importBtn">Restore from backup…</button>
+            <button id="sampleBtn">Load example scholarships</button>
+            <hr>
+            <button id="clearBtn" class="danger">Delete everything</button>
+          </div>
+        </div>
+        <input type="file" id="importFile" accept=".json,application/json" hidden>
+        <button class="btn primary" id="addBtn">+ Add scholarship</button>
+      </div>
+    </header>
+
+    <section class="dash" id="stats" aria-label="Summary"></section>
+
+    <section class="toolbar">
+      <input type="search" id="search" placeholder="Search name, organization, notes…" aria-label="Search">
+      <select id="filterStatus" aria-label="Filter by status"><option value="">All statuses</option></select>
+      <select id="sortBy" aria-label="Sort">
+        <option value="deadline">Deadline (soonest first)</option>
+        <option value="amount">Amount (biggest first)</option>
+        <option value="name">Name (A–Z)</option>
+        <option value="updated">Recently edited</option>
+      </select>
+    </section>
+
+    <div class="views" id="views">
+      <div class="view active" id="view-cards"><div class="cards" id="cards"></div></div>
+      <div class="view" id="view-table"><div class="table-wrap"><table id="table"></table></div></div>
+      <div class="view" id="view-timeline"><div class="timeline" id="timeline"></div></div>
+    </div>
+
+    <div class="empty" id="empty" hidden>
+      <div class="empty-icon">🏎️</div>
+      <h2>Your garage is empty</h2>
+      <p>Add your first scholarship, or load a few examples to take it for a test drive.</p>
+      <div class="empty-actions">
+        <button class="btn primary" id="emptyAdd">+ Add scholarship</button>
+        <button class="btn ghost" id="emptySample">Load examples</button>
+      </div>
+    </div>
+    <p class="footnote">Saved automatically in this browser. Every so often, use <b>Backup → Download backup</b> so your list is safe.</p>
+  </section>
+</div>
+
+<!-- ================= EDITOR ================= -->
+<div class="modal-back" id="modalBack" hidden>
+  <form class="modal" id="form" autocomplete="off">
+    <div class="modal-head">
+      <h2 id="formTitle">Add scholarship</h2>
+      <button type="button" class="x" id="closeModal" aria-label="Close">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="fgrid">
+        <label class="span2">Scholarship name *<input name="name" required placeholder="e.g. Future Engineers Award"></label>
+        <label>Organization<input name="org" placeholder="Who offers it"></label>
+        <label>Award amount ($)<input name="amount" type="number" min="0" step="1" placeholder="0"></label>
+        <label>Status<select name="status"></select></label>
+        <label>Deadline<input name="deadline" type="date"></label>
+        <label class="span2">Website link<input name="url" type="url" placeholder="https://…"></label>
+        <label>Website accessibility<select name="access">
+          <option value="">Not checked yet</option>
+          <option value="ok">Works fine</option>
+          <option value="account">Needs an account / login</option>
+          <option value="hard">Confusing or hard to use</option>
+          <option value="broken">Broken or down</option>
+        </select></label>
+        <label>Website notes<input name="accessNotes" placeholder="Portal name, login hints, issues…"></label>
+      </div>
+
+      <fieldset>
+        <legend>Requirements <span class="muted" id="reqCount"></span></legend>
+        <div class="reqs" id="reqList"></div>
+        <div class="req-add">
+          <input id="reqInput" placeholder="Add a requirement and press Enter">
+          <button type="button" class="btn ghost" id="reqAddBtn">Add</button>
+        </div>
+        <div class="chips" id="reqChips" aria-label="Quick add"></div>
+      </fieldset>
+
+      <div class="fgrid">
+        <label>Date submitted<input name="submitted" type="date"></label>
+        <label>Decision date<input name="decisionDate" type="date"></label>
+        <label class="span2">Decision / result<input name="decision" placeholder="e.g. Won $2,000, renewable · or · Not selected"></label>
+        <label class="span2">Notes<textarea name="notes" rows="3" placeholder="Essay prompt, contacts, anything else"></textarea></label>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn danger-ghost" id="deleteBtn">Delete</button>
+      <span class="grow"></span>
+      <button type="button" class="btn ghost" id="cancelBtn">Cancel</button>
+      <button type="submit" class="btn primary">Save</button>
+    </div>
+  </form>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
