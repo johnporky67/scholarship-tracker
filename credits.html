@@ -34,10 +34,13 @@
   <p>The 3D cars in this garage were made by these artists and shared for free use with credit, most under the Creative Commons Attribution 4.0 license (CC BY 4.0). The models were compressed to load faster. Car names and makes belong to their respective owners; this site isn't affiliated with any of them.</p>
   <div class="clist" id="clist"></div>
 
+  <h2>Engine sounds</h2>
+  <p class="muted">Short clips cut from these recordings, shared under the licenses shown.</p>
+  <div class="clist" id="slist"></div>
+
   <h2>Software and fonts</h2>
   <ul>
     <li><a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> 3D library, MIT license</li>
-    <li>Engine sounds are generated live in your browser from each car's real engine layout (cylinders, rev range, turbos). No recordings are used.</li>
     <li>Fonts <a href="https://fonts.google.com/specimen/Orbitron" target="_blank" rel="noopener">Orbitron</a> and <a href="https://fonts.google.com/specimen/Inter" target="_blank" rel="noopener">Inter</a> from Google Fonts, SIL Open Font License</li>
     <li>License text: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">creativecommons.org/licenses/by/4.0</a></li>
   </ul>
@@ -55,6 +58,16 @@
       <span class="lic">${esc(k.license || "CC BY 4.0")}</span>
     </div>`;
   }).join("");
+</script>
+<script src="engine.js"></script>
+<script>
+  (() => {
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const S = window.EngineAudio.SOUNDS;
+    document.getElementById("slist").innerHTML = Object.values(S).map((k, i) => `<div class="citem" style="animation-delay:${i * 60}ms">
+      <p>“<a href="${esc(k.source)}" target="_blank" rel="noopener">${esc(k.what)}</a>”</p>
+      <p>by ${esc(k.author)}</p><span class="lic">${esc(k.license)}</span></div>`).join("");
+  })();
 </script>
 </body>
 </html>

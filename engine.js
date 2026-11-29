@@ -1,6 +1,5 @@
-// Engine sounds, synthesized live with Web Audio to match each car's real engine layout.
-// No recordings are used: each car gets its cylinder count, firing pattern, rev range,
-// turbos and exhaust character, then the sound is built from those.
+// Engine sounds: real recordings of each car (see SOUNDS and credits.html).
+// If a recording can't load, a synthesized engine matching the car's layout plays instead.
 (() => {
   "use strict";
   const PREF = "scholarship-garage:sound";
@@ -18,6 +17,43 @@
     "ferrari-f40":        { label: "2.9 L twin-turbo V8, 7,750 rpm", cyl: 8, idle: 1000, redline: 7750, rasp: .25, bright: .7, grit: .6, turbos: 2, pops: .7, depth: .55 },
   };
 
+  // Real recordings (short clips cut from these freely licensed files).
+  const SOUNDS = {
+    "ferrari-458": { file: "sounds/ferrari-458.mp3", what: "Ferrari 458 Italia leaving the start line, Goodwood Festival of Speed 2010", author: "Edvvc", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Ferrari_458_Italia.ogg" },
+    "lamborghini-huracan": { file: "sounds/lamborghini-huracan.mp3", what: "Lamborghini Huracán EVO Spyder start-up", author: "JaimeLopes", license: "CC0", source: "https://freesound.org/people/JaimeLopes/sounds/564373/" },
+    "porsche-930": { file: "sounds/porsche-930.mp3", what: "Porsche 911 revving (flat-six)", author: "jerry.berumen", license: "CC BY 4.0", source: "https://freesound.org/people/jerry.berumen/sounds/772802/" },
+    "pagani-huayra": { file: "sounds/pagani-huayra.mp3", what: "Pagani Huayra accelerating", author: "TvdL Films (YouTube)", license: "CC BY 3.0", source: "https://commons.wikimedia.org/wiki/File:Pagani_Huayra_-_engine_and_exhaust_sound_(YouTube_FbglaI_pVV8).opus" },
+    "bugatti-chiron": { file: "sounds/bugatti-chiron.mp3", what: "Bugatti Chiron engine and exhaust", author: "aTOz (YouTube)", license: "CC BY 3.0", source: "https://commons.wikimedia.org/wiki/File:Bugatti_Chiron_-_engine_and_exhaust_sound_(YouTube_BtBU0O3j_ZE).opus" },
+    "koenigsegg-jesko": { file: "sounds/koenigsegg-jesko.mp3", what: "Koenigsegg Agera leaving the start line, Goodwood 2010 (no free Jesko recording exists)", author: "Edvvc", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Koenigsegg_Agera.ogg" },
+    "ferrari-f40": { file: "sounds/ferrari-f40.mp3", what: "Ferrari F40 engine and exhaust", author: "Car Trends (YouTube)", license: "CC BY 3.0", source: "https://commons.wikimedia.org/wiki/File:Ferrari_F40_-_engine_and_exhaust_sound_(YouTube_yfF5gtwxBzY).opus" },
+  };
+  const buffers = new Map();
+  let playing = null;
+  function loadClip(id) {
+    const snd = SOUNDS[id]; if (!snd) return Promise.reject();
+    if (buffers.has(id)) return buffers.get(id);
+    const ac = audio(); if (!ac) return Promise.reject();
+    const p = fetch(snd.file).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); })
+      .then(ab => new Promise((res, rej) => ac.decodeAudioData(ab, res, rej)));
+    buffers.set(id, p); p.catch(() => buffers.delete(id));
+    return p;
+  }
+  // play the real recording; maxSec limits a short preview
+  async function playClip(id, maxSec) {
+    if (!enabled) return true;
+    const ac = audio(); if (!ac || !SOUNDS[id]) return false;
+    let buf; try { buf = await loadClip(id); } catch { return false; }
+    if (playing) { try { playing.g.gain.setTargetAtTime(0, ac.currentTime, 0.05); playing.s.stop(ac.currentTime + 0.3); } catch {} }
+    const s = ac.createBufferSource(); s.buffer = buf;
+    const g = ac.createGain(); s.connect(g); g.connect(master);
+    const t = ac.currentTime + 0.01, len = Math.min(buf.duration, maxSec || buf.duration);
+    g.gain.setValueAtTime(1, t);
+    if (len < buf.duration) { g.gain.setValueAtTime(1, t + len - 0.4); g.gain.linearRampToValueAtTime(0, t + len); }
+    s.start(t, 0, len);
+    playing = { s, g };
+    return true;
+  }
+
   let ctx = null, master = null, noiseBuf = null;
   let enabled = true;
   try { enabled = localStorage.getItem(PREF) !== "off"; } catch {}
@@ -28,8 +64,8 @@
       if (!AC) return null;
       ctx = new AC();
       master = ctx.createDynamicsCompressor();
-      master.threshold.value = -14; master.ratio.value = 4;
-      const out = ctx.createGain(); out.gain.value = .55;
+      master.threshold.value = -10; master.ratio.value = 3;
+      const out = ctx.createGain(); out.gain.value = .8;
       master.connect(out); out.connect(ctx.destination);
       noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
       const d = noiseBuf.getChannelData(0);
@@ -164,12 +200,20 @@
   }
 
   /* ---------- public: the two moments the site uses ---------- */
-  function blip(id) {          // car appears in the showroom: start up and a quick rev
+  async function blip(id) {
+    if (await playClip(id, 3.2)) return;
+    synthBlip(id);
+  }
+  async function launch(id) {
+    if (await playClip(id)) return;
+    synthLaunch(id);
+  }
+  function synthBlip(id) {          // car appears in the showroom: start up and a quick rev
     const p = PROFILES[id] || PROFILES["ferrari-458"];
     const r = p.redline, i = p.idle;
     play(id, [[0, i * 1.6, .3], [0.35, i, .1], [0.6, i * 1.05, .1], [0.95, r * 0.62, 1], [1.25, i * 1.3, 0], [1.75, i, .05]]);
   }
-  function launch(id) {        // engine start: rev, then full-throttle pull off the screen
+  function synthLaunch(id) {   // engine start: rev, then full-throttle pull off the screen
     const p = PROFILES[id] || PROFILES["ferrari-458"];
     const r = p.redline, i = p.idle;
     play(id, [[0, i, .1], [0.25, r * 0.55, 1], [0.45, i * 2.2, .2], [0.65, r * 0.4, .9], [1.0, r * 0.75, 1], [1.45, r * 0.97, 1], [1.6, r * 0.7, 1], [2.1, r * 0.92, 1], [2.4, r * 0.6, .2], [2.7, r * 0.35, 0]]);
@@ -187,7 +231,7 @@
   }
 
   window.EngineAudio = {
-    PROFILES, blip, launch,
+    PROFILES, SOUNDS, blip, launch, preload: id => { if (enabled) loadClip(id).catch(() => {}); },
     isOn: () => enabled,
     toggle: () => setEnabled(!enabled),
   };

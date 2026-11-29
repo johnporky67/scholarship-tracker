@@ -190,6 +190,7 @@ function init() {
     safeSet(CAR_KEY, CARS[index].id);
     updateUI();
     const def = CARS[index];
+    window.EngineAudio?.preload(def.id);
     const loading = load(def);
     if (current && !reduced) await tween(380, k => { swap.scale.setScalar(Math.max(0.001, 1 - easeIn(k))); swap.rotation.y = dir * easeIn(k) * 1.6; });
     document.body.classList.remove("car-ready");
