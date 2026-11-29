@@ -110,6 +110,8 @@
     const stops = document.querySelectorAll("#paint stop");
     p.body.forEach((c, i) => stops[i] && stops[i].setAttribute("stop-color", c));
     $$(".swatch").forEach(b => b.setAttribute("aria-checked", String(b.dataset.id === p.id)));
+    window.GARAGE_PAINT = p.body[1];
+    window.Car3D?.setPaint(p.body[1]);
     document.querySelector('meta[name="theme-color"]').setAttribute("content", "#0a0a0c");
   }
   function buildSwatches() {
@@ -186,15 +188,16 @@
   function enterApp() {
     if (busy) return; busy = true;
     render();
-    if (reduced) { switchScene("intro", "app"); document.body.classList.add("in-app"); busy = false; return; }
+    if (reduced) { switchScene("intro", "app"); document.body.classList.add("in-app"); window.Car3D?.pause(); busy = false; return; }
     engineSound();
     document.body.classList.add("revving");
-    setTimeout(() => { document.body.classList.remove("revving"); document.body.classList.add("launching"); }, 650);
+    window.Car3D?.rev();
+    setTimeout(() => { document.body.classList.remove("revving"); document.body.classList.add("launching"); window.Car3D?.launch(); }, 650);
     setTimeout(() => {
       switchScene("intro", "app");
       document.body.classList.add("in-app");
     }, 1150);
-    setTimeout(() => { document.body.classList.remove("launching"); busy = false; }, 2100);
+    setTimeout(() => { document.body.classList.remove("launching"); window.Car3D?.pause(); busy = false; }, 2100);
   }
   function backToIntro() {
     if (busy) return; busy = true;
@@ -203,6 +206,7 @@
     switchScene("app", "intro", true);
     // replay the car's entrance
     const w = $("#carWrap"); w.style.animation = "none"; void w.offsetWidth; w.style.animation = "";
+    window.Car3D?.reset();
     setTimeout(() => { busy = false; }, 1100);
   }
 
@@ -385,7 +389,7 @@
     // intro car tilt
     const intro = $("#intro"), car = $("#car");
     intro.addEventListener("pointermove", e => {
-      if (reduced || document.body.classList.contains("launching")) return;
+      if (reduced || document.body.classList.contains("launching") || document.body.classList.contains("has3d")) return;
       const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
       car.style.transform = `rotateY(${x * 16}deg) rotateX(${-y * 8}deg)`;
     });

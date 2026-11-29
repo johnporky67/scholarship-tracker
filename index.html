@@ -23,15 +23,34 @@
   <!-- ================= INTRO ================= -->
   <section class="scene intro active" id="intro" aria-label="Welcome">
     <div class="intro-inner">
-      <p class="eyebrow" id="greeting">Welcome to your garage, Johnny</p>
-      <h1 class="title">
-        <span class="line">Drive toward</span>
-        <span class="line chrome">every award.</span>
-      </h1>
-      <p class="lede">Deadlines, requirements, links, submissions and decisions, tuned and tracked in one place. Your list stays private, saved right here in your browser.</p>
+      <div class="intro-copy">
+        <p class="eyebrow" id="greeting">Welcome to your garage, Johnny</p>
+        <h1 class="title">
+          <span class="line">Drive toward</span>
+          <span class="line chrome">every award.</span>
+        </h1>
+        <p class="lede">Deadlines, requirements, links, submissions and decisions, tuned and tracked in one place. Your list stays private, saved right here in your browser.</p>
+        <div class="intro-actions">
+          <button class="start-btn" id="enterBtn">
+            <span class="start-ring"></span>
+            <span class="start-label">ENGINE<br><b>START</b></span>
+          </button>
+          <div class="intro-side">
+            <div class="intro-stat" id="introStat"></div>
+            <div class="paint">
+              <span class="paint-label">Pick your paint</span>
+              <div class="swatches" id="swatches" role="radiogroup" aria-label="Paint color"></div>
+            </div>
+          </div>
+        </div>
+      </div>
 
-      <div class="car-wrap" id="carWrap" aria-hidden="true">
-        <svg class="car" id="car" viewBox="0 0 640 210" xmlns="http://www.w3.org/2000/svg">
+      <div class="car-wrap" id="carWrap">
+        <div class="car-stage" id="carStage" aria-label="3D sports car. Drag to spin it." role="img">
+          <div class="car-floor" aria-hidden="true"></div>
+          <div class="car-loading" id="carLoading" aria-hidden="true"><span></span>Warming up the engine…</div>
+        </div>
+        <svg class="car fallback-car" aria-hidden="true" id="car" viewBox="0 0 640 210" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stop-color="#ff4d4d"/>
@@ -93,30 +112,17 @@
             <circle cx="500" cy="160" r="6" fill="#d10f1f"/>
           </g>
         </svg>
-      </div>
-
-      <div class="intro-actions">
-        <button class="start-btn" id="enterBtn">
-          <span class="start-ring"></span>
-          <span class="start-label">ENGINE<br><b>START</b></span>
-        </button>
-        <div class="intro-side">
-          <div class="intro-stat" id="introStat"></div>
-          <div class="paint">
-            <span class="paint-label">Pick your paint</span>
-            <div class="swatches" id="swatches" role="radiogroup" aria-label="Paint color"></div>
-          </div>
-        </div>
+        <p class="car-hint" id="carHint" hidden>Drag to spin the car</p>
       </div>
     </div>
+    <p class="credit" id="credit" hidden>3D model: <a href="https://sketchfab.com/models/57bf6cc56931426e87494f554df1dab6" target="_blank" rel="noopener">Ferrari 458 Italia by vicent091036</a> (via the three.js examples)</p>
     <div class="marquee" aria-label="Garage favorites">
       <div class="marquee-track">
         <span>Porsche</span><i>◆</i><span>Ferrari</span><i>◆</i><span>Lamborghini</span><i>◆</i><span>Pagani</span><i>◆</i><span>Bugatti</span><i>◆</i><span>Koenigsegg</span><i>◆</i>
         <span>Porsche</span><i>◆</i><span>Ferrari</span><i>◆</i><span>Lamborghini</span><i>◆</i><span>Pagani</span><i>◆</i><span>Bugatti</span><i>◆</i><span>Koenigsegg</span><i>◆</i>
       </div>
     </div>
-    <div class="scroll-hint" aria-hidden="true">Press the start button or Enter ↵</div>
-  </section>
+      </section>
 
   <!-- ================= APP ================= -->
   <section class="scene app" id="app" aria-label="Scholarship tracker">
@@ -228,6 +234,8 @@
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.min.js"}}</script>
 <script src="app.js"></script>
+<script type="module" src="car3d.js"></script>
 </body>
 </html>
