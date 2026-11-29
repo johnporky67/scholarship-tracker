@@ -147,6 +147,7 @@
           <div class="menu" id="menu" hidden>
             <button id="exportJson">Download backup (.json)</button>
             <button id="exportCsv">Export spreadsheet (.csv)</button>
+            <button id="sheetBtn">Import from spreadsheet (.csv)…</button>
             <button id="importBtn">Restore from backup…</button>
             <button id="sampleBtn">Load example scholarships</button>
             <hr>
@@ -183,6 +184,7 @@
       <p>Add your first scholarship, or load a few examples to take it for a test drive.</p>
       <div class="empty-actions">
         <button class="btn primary" id="emptyAdd">+ Add scholarship</button>
+        <button class="btn ghost" id="emptySheet">Import my spreadsheet</button>
         <button class="btn ghost" id="emptySample">Load examples</button>
       </div>
     </div>
@@ -241,9 +243,51 @@
   </form>
 </div>
 
+<!-- ================= SPREADSHEET IMPORT ================= -->
+<div class="modal-back" id="sheetBack" hidden>
+  <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="modal-head">
+      <h2 id="sheetTitle">Import from spreadsheet</h2>
+      <button type="button" class="x" id="sheetClose" aria-label="Close">×</button>
+    </div>
+    <div class="modal-body">
+      <div id="sheetStep1">
+        <ol class="steps">
+          <li>In Google Sheets, open your scholarship sheet.</li>
+          <li>Click <b>File → Download → Comma-separated values (.csv)</b>.</li>
+          <li>Choose or drop that file below.</li>
+        </ol>
+        <label class="drop" id="sheetDrop">
+          <input type="file" id="sheetFile" accept=".csv,.tsv,text/csv,text/tab-separated-values" hidden>
+          <span class="drop-icon">📄</span>
+          <b>Choose your .csv file</b>
+          <span class="muted">or drag it here. It stays on this computer; nothing is uploaded.</span>
+        </label>
+      </div>
+      <div id="sheetStep2" hidden>
+        <p class="muted" id="sheetInfo"></p>
+        <h3 class="sub">Match your columns</h3>
+        <p class="muted small">I guessed which column goes where. Change any that look wrong.</p>
+        <div class="mapgrid" id="mapGrid"></div>
+        <label class="check"><input type="checkbox" id="extraNotes" checked> Put any other columns into Notes</label>
+        <label class="check"><input type="checkbox" id="skipDupes" checked> Skip scholarships already in my tracker (same name)</label>
+        <h3 class="sub">Preview</h3>
+        <div class="table-wrap preview"><table id="sheetPreview"></table></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn ghost" id="sheetBack2" hidden>← Choose another file</button>
+      <span class="grow"></span>
+      <button type="button" class="btn ghost" id="sheetCancel">Cancel</button>
+      <button type="button" class="btn primary" id="sheetGo" disabled>Import</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.min.js"}}</script>
 <script src="app.js"></script>
+<script src="import.js"></script>
 <script type="module" src="car3d.js"></script>
 </body>
 </html>

@@ -594,6 +594,19 @@
     addEventListener("storage", e => { if (e.key === KEY) { items = load().map(normalize); render(); greeting(); } });
   }
 
+  /* ---------------- API for the spreadsheet importer ---------------- */
+  window.Garage = {
+    STATUSES, ACCESS,
+    names: () => items.map(s => s.name.trim().toLowerCase()),
+    addItems(list) {
+      const recs = list.map(x => normalize({ ...x, id: uid(), created: Date.now(), updated: Date.now() }));
+      items = items.concat(recs); save(); render(); greeting();
+      if (!$("#app").classList.contains("active")) enterApp();
+      return recs.length;
+    },
+    toast,
+  };
+
   /* ---------------- init ---------------- */
   buildSwatches();
   applyPaint(prefs.paint);
